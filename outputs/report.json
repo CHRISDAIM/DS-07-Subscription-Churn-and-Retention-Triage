@@ -1,0 +1,181 @@
+{
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "bytes": 23715478,
+    "raw_rows": 541909,
+    "clean_rows": 392692
+  },
+  "test_cohort": "2011-09-01; next 30 days",
+  "eligible": 2298,
+  "inactivity_rate": 0.6418624891209748,
+  "validation_ap": {
+    "logistic": 0.8379927811826647,
+    "histogram_boosting": 0.841073149736997
+  },
+  "selected_model": "histogram_boosting",
+  "methods": {
+    "score": {
+      "average_precision": 0.7623178152528391,
+      "roc_auc": 0.6970661284675741,
+      "capacity": [
+        {
+          "fraction": 0.05,
+          "contacts": 114,
+          "flagged_inactive": 88,
+          "precision": 0.7719298245614035,
+          "recall": 0.059661016949152545
+        },
+        {
+          "fraction": 0.1,
+          "contacts": 229,
+          "flagged_inactive": 178,
+          "precision": 0.777292576419214,
+          "recall": 0.12067796610169491
+        },
+        {
+          "fraction": 0.2,
+          "contacts": 459,
+          "flagged_inactive": 365,
+          "precision": 0.7952069716775599,
+          "recall": 0.24745762711864408
+        },
+        {
+          "fraction": 0.3,
+          "contacts": 689,
+          "flagged_inactive": 539,
+          "precision": 0.7822931785195936,
+          "recall": 0.36542372881355933
+        },
+        {
+          "fraction": 0.5,
+          "contacts": 1149,
+          "flagged_inactive": 888,
+          "precision": 0.7728459530026109,
+          "recall": 0.6020338983050847
+        }
+      ],
+      "brier": 0.2015392932486343
+    },
+    "recency": {
+      "average_precision": 0.7211246601565056,
+      "roc_auc": 0.6015334555264946,
+      "capacity": [
+        {
+          "fraction": 0.05,
+          "contacts": 114,
+          "flagged_inactive": 92,
+          "precision": 0.8070175438596491,
+          "recall": 0.062372881355932205
+        },
+        {
+          "fraction": 0.1,
+          "contacts": 229,
+          "flagged_inactive": 173,
+          "precision": 0.7554585152838428,
+          "recall": 0.11728813559322034
+        },
+        {
+          "fraction": 0.2,
+          "contacts": 459,
+          "flagged_inactive": 338,
+          "precision": 0.7363834422657952,
+          "recall": 0.22915254237288135
+        },
+        {
+          "fraction": 0.3,
+          "contacts": 689,
+          "flagged_inactive": 499,
+          "precision": 0.7242380261248186,
+          "recall": 0.3383050847457627
+        },
+        {
+          "fraction": 0.5,
+          "contacts": 1149,
+          "flagged_inactive": 815,
+          "precision": 0.7093124456048738,
+          "recall": 0.5525423728813559
+        }
+      ]
+    },
+    "historical_rate": {
+      "average_precision": 0.6418624891209748,
+      "roc_auc": 0.5,
+      "capacity": [
+        {
+          "fraction": 0.05,
+          "contacts": 114,
+          "flagged_inactive": 73,
+          "precision": 0.6403508771929824,
+          "recall": 0.04949152542372881
+        },
+        {
+          "fraction": 0.1,
+          "contacts": 229,
+          "flagged_inactive": 146,
+          "precision": 0.6375545851528385,
+          "recall": 0.09898305084745762
+        },
+        {
+          "fraction": 0.2,
+          "contacts": 459,
+          "flagged_inactive": 291,
+          "precision": 0.6339869281045751,
+          "recall": 0.19728813559322034
+        },
+        {
+          "fraction": 0.3,
+          "contacts": 689,
+          "flagged_inactive": 437,
+          "precision": 0.6342525399129173,
+          "recall": 0.29627118644067796
+        },
+        {
+          "fraction": 0.5,
+          "contacts": 1149,
+          "flagged_inactive": 728,
+          "precision": 0.6335944299390774,
+          "recall": 0.4935593220338983
+        }
+      ],
+      "brier": 0.23344251833250612
+    }
+  },
+  "calibration": [
+    {
+      "lower_bound": 0,
+      "n": 136,
+      "observed": 0.1323529411764706,
+      "mean_probability": 0.10521573267095465
+    },
+    {
+      "lower_bound": 0.2,
+      "n": 198,
+      "observed": 0.36363636363636365,
+      "mean_probability": 0.31333393965918716
+    },
+    {
+      "lower_bound": 0.4,
+      "n": 350,
+      "observed": 0.5685714285714286,
+      "mean_probability": 0.5083374147573563
+    },
+    {
+      "lower_bound": 0.6,
+      "n": 760,
+      "observed": 0.6789473684210526,
+      "mean_probability": 0.7149352629008565
+    },
+    {
+      "lower_bound": 0.8,
+      "n": 854,
+      "observed": 0.7845433255269321,
+      "mean_probability": 0.8673794029972274
+    }
+  ],
+  "monitoring": [
+    "past-window missingness and new-country rate",
+    "weekly cohort inactivity recalibration once labels mature",
+    "lagged top-decile precision; hold campaign rollout until independent randomized lift test"
+  ]
+}
